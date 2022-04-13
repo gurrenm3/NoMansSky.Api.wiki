@@ -28,47 +28,52 @@ The examples above are all using the Lambda syntax for ModEvents and ModEventHoo
 Below are a list of all of the current ModEvents
 
 ```cs
-// called when the Game Instance of the API is first initialized. This is called extremely early on and is mainly used by the API
+// Called when the Game Instance of the API is first initialized. This is called extremely early on and is mainly used by the API
 public IModEvent OnInitialized { get; set; }
 ```
 ```cs
-// called every time the player reaches the main menu
+// Called every time the player reaches the main menu
 public IModEvent OnMainMenu { get; set; }
 ```
 ```cs
-// called when a player selects a save file to play.
+// Called when a player selects a save file to play.
 public IModEvent OnProfileSelected { get; set; }
 ```
 ```cs
-// called when a player loads into the game after selecting a save file to play.
+// Called when a player loads into the game after selecting a save file to play.
 public IModEvent OnGameJoined { get; set; }
 ```
 ```cs
-// called when the Inventories UI screen opens. The one you open by pressing TAB
+// Called when the Inventories UI screen opens. The one you open by pressing TAB
 public IModEvent OnInventoriesOpened { get; set; }
 ```
 ```cs
-// called when the Inventories UI is closed.
+// Called when the Inventories UI is closed.
 public IModEvent OnInventoriesClosed { get; set; }
 ```
 ```cs
-// called when the address for GcPlayerStateData is acquired. Passes the address as an argument.
+// Called when the address for GcPlayerStateData is acquired. Passes the address as an argument.
 public IModEvent<long> Player.OnPlayerStateAquired { get; set; } 
 ```
 ```cs
-// called when the address of the actual Player instance in the game is acquired. Passes the address as an argument.
+// Called when the address of the actual Player instance in the game is acquired. Passes the address as an argument.
 public IModEvent<long> Player.OnBaseAddressAquired { get; set; } 
 ```
 
 
 ## ModEventHooks
-In addition to the ModEventHooks mentioned below, every single Game Hook exposes a ModEventHook for more advanced modders to take advantage of. For example, exposing the ``Update`` method for InventoriesGUI, MainMenu, Game, InGame, Player, etc. That is a lot to process for your average modder so it is hidden within the actual game hook
 
 ```cs
-// called once per frame when the game's Game Loop executes. Hooked to the actual game loop
+// Called once per frame when the game's Game Loop executes. Hooked to the actual game loop
 public IModEventHook<T> GameLoop.OnUpdate { get; set; }
 ```
 ```cs
 // Every Stat<T> object, like Player.Health, has this. Called whenever the value of a stat changes.
 public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
+```
+
+In addition to the ModEventHooks mentioned above, every single Game Hook exposes a ModEventHook for more advanced modders to take advantage of. For example, exposing the ``Update`` method for InventoriesGUI, MainMenu, Game, InGame, Player, etc is a lot to process for your average modder and makes things cluttered. More advanced modders would have no issue accessing it from a more remote place. Below is an example for the ``MainMenu.Update`` function.
+```cs
+// Called once every frame when the MainMenu is updated by the game.
+public IModEventHook Hooks.GameHooks.MainMenu_Update.ModEventHook { get; set; }
 ```
