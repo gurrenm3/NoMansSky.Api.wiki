@@ -8,7 +8,7 @@ Even though things are separated based on how they appear within the game, all o
 If you wanted to access the Player instance, you could do it from your ``NMSMod`` class by typing ``Player``, or you can access it from the Game Instance by typing ``IGame.Instance.Player``. This trend continues for all important things. With that said not all info is accessible directly from your ``NMSMod`` class. For example, the player's health is only accessible from the Player instance. You can't do ``Health`` or ``PlayerHealth`` within your ``NMSMod`` and instead you must do ``Player.Health``. So while all of the most important things are easily accessible in your ``NMSMod``, some things must be accessed from their corresponding instances.
 
 ## Important instances
-Below are the current instances supported by the API. All of these instances can be accessed from both ``IGame.Instance`` as well as from the ``NMSMod`` base class.
+Below are the current instances supported by the API. All of these instances can be accessed from both ``IGame.Instance`` as well as from the ``NMSMod`` base class. Each of them also contains relevant info about the instance, for example the Player instance contains info about Health, Units, Nanites, etc as well as containing the reference to the Exosuit
 
 - IGame.Instance
 - IGame.Instance.Player
