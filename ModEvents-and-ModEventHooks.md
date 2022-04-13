@@ -23,3 +23,50 @@ Player.Health.OnValueChanged.Prefix += (newValue) =>
 Player.Units.OnValueChanged.Postfix += (newValue) => Logger.WriteLine($"The Player's Units have changed to {newValue}");
 ```
 The examples above are all using the Lambda syntax for ModEvents and ModEventHooks. I prefer this way since I believe it's more convenient, however there are multiple ways you can use ModEvents. Check the wiki page above to see all of the different ways to use ModEvents.
+
+## Current ModEvents
+Below are a list of all of the current ModEvents
+
+```cs
+// called when the Game Instance of the API is first initialized. This is called extremely early on and is mainly used by the API
+public IModEvent OnInitialized { get; set; }
+```
+```cs
+// called every time the player reaches the main menu
+public IModEvent OnMainMenu { get; set; }
+```
+```cs
+// called when a player selects a save file to play.
+public IModEvent OnProfileSelected { get; set; }
+```
+```cs
+// called when a player loads into the game after selecting a save file to play.
+public IModEvent OnGameJoined { get; set; }
+```
+```cs
+// called when the Inventories UI screen opens. The one you open by pressing TAB
+public IModEvent OnInventoriesOpened { get; set; }
+```
+```cs
+// called when the Inventories UI is closed.
+public IModEvent OnInventoriesClosed { get; set; }
+```
+```cs
+// called when the address for GcPlayerStateData is acquired. Passes the address as an argument.
+public IModEvent<long> Player.OnPlayerStateAquired { get; set; } 
+```
+```cs
+// called when the address of the actual Player instance in the game is acquired. Passes the address as an argument.
+public IModEvent<long> Player.OnBaseAddressAquired { get; set; } 
+```
+
+
+## ModEventHooks
+
+```cs
+// called once per frame when the game's Game Loop executes. Hooked to the actual game loop
+public IModEventHook<T> GameLoop.OnUpdate { get; set; }
+```
+```cs
+// Every Stat<T> object, like Player.Health, has this. Called whenever the value of a stat changes.
+public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
