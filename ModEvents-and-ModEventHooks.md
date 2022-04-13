@@ -28,7 +28,8 @@ The examples above are all using the Lambda syntax for ModEvents and ModEventHoo
 Below are a list of all of the current ModEvents
 
 ```cs
-// Called when the Game Instance of the API is first initialized. This is called extremely early on and is mainly used by the API
+// Called when the Game Instance of the API is first initialized. 
+// This is called extremely early on and is mainly used by the API
 public IModEvent OnInitialized { get; set; }
 ```
 ```cs
