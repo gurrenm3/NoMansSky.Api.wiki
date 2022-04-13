@@ -62,6 +62,7 @@ public IModEvent<long> Player.OnBaseAddressAquired { get; set; }
 
 
 ## ModEventHooks
+In addition to the ModEventHooks mentioned below, every single Game Hook exposes a ModEventHook for more advanced modders to take advantage of. For example, exposing the ``Update`` method for InventoriesGUI, MainMenu, Game, InGame, Player, etc. That is a lot to process for your average modder so it is hidden within the actual game hook
 
 ```cs
 // called once per frame when the game's Game Loop executes. Hooked to the actual game loop
@@ -70,3 +71,4 @@ public IModEventHook<T> GameLoop.OnUpdate { get; set; }
 ```cs
 // Every Stat<T> object, like Player.Health, has this. Called whenever the value of a stat changes.
 public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
+```
