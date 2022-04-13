@@ -53,11 +53,13 @@ public IModEvent OnInventoriesOpened { get; set; }
 public IModEvent OnInventoriesClosed { get; set; }
 ```
 ```cs
-// Called when the address for GcPlayerStateData is acquired. Passes the address as an argument.
+// Called when the address for GcPlayerStateData is acquired.
+// Passes the address as an argument.
 public IModEvent<long> Player.OnPlayerStateAquired { get; set; } 
 ```
 ```cs
-// Called when the address of the actual Player instance in the game is acquired. Passes the address as an argument.
+// Called when the address of the actual Player instance in the game is acquired.
+// Passes the address as an argument.
 public IModEvent<long> Player.OnBaseAddressAquired { get; set; } 
 ```
 
@@ -65,11 +67,13 @@ public IModEvent<long> Player.OnBaseAddressAquired { get; set; }
 ## ModEventHooks
 
 ```cs
-// Called once per frame when the game's Game Loop executes. Hooked to the actual game loop
+// Called once per frame when the game's Game Loop executes.
+// Hooked to the actual game loop
 public IModEventHook<T> GameLoop.OnUpdate { get; set; }
 ```
 ```cs
-// Every Stat<T> object, like Player.Health, has this. Called whenever the value of a stat changes.
+// Every Stat<T> object, like Player.Health, has this.
+// Called whenever the value of a stat changes.
 public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
 ```
 
