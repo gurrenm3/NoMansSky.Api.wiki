@@ -1,0 +1,1 @@
+Join the NoMansSky Modding Discord: [https://discord.gg/22ZAU9H](https://discord.gg/22ZAU9H)
