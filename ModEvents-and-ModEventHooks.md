@@ -65,6 +65,7 @@ public IModEvent<long> Player.OnBaseAddressAquired { get; set; }
 
 
 ## ModEventHooks
+Below this you can find all of the current ModEventHooks in the API
 
 ```cs
 // Called once per frame when the game's Game Loop executes.
