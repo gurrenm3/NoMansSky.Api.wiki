@@ -83,3 +83,4 @@ In addition to the ModEventHooks mentioned above, every single Game Hook exposes
 // Called once every frame when the MainMenu is updated by the game.
 public IModEventHook Hooks.GameHooks.MainMenu_Update.ModEventHook { get; set; }
 ```
+You can find out more about the hooks by going to their respective class located under the ``NoMasSky.Api.Hooks`` namespace. Just a warning now, due to how Hooking works in C# with Reloaded, it doesn't look as pretty as you'd wish it did.
