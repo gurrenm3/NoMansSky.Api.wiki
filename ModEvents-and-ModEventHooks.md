@@ -25,7 +25,7 @@ Player.Units.OnValueChanged.Postfix += (newValue) => Logger.WriteLine($"The Play
 The examples above are all using the Lambda syntax for ModEvents and ModEventHooks. I prefer this way since I believe it's more convenient, however there are multiple ways you can use ModEvents. Check the wiki page above to see all of the different ways to use ModEvents.
 
 ## Current ModEvents
-Below are a list of all of the current ModEvents
+Below is a list of all of the current ModEvents:
 
 ```cs
 // Called when the Game Instance of the API is first initialized. 
