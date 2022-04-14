@@ -73,7 +73,7 @@ Below this you can find all of the current ModEventHooks in the API:
 public IModEventHook<T> GameLoop.OnUpdate { get; set; }
 ```
 ```cs
-// Every Stat<T> object, like Player.Health, Player.Units, etc, has this.
+// Every Stat<T> object, like Player.Health, Player.Units, etc, has this So there's a lot of them
 // Called whenever the value of a stat changes.
 public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
 ```
