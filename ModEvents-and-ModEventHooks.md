@@ -65,7 +65,7 @@ public IModEvent<long> Player.OnBaseAddressAquired { get; set; }
 
 
 ## ModEventHooks
-Below this you can find all of the current ModEventHooks in the API
+Below this you can find all of the current ModEventHooks in the API:
 
 ```cs
 // Called once per frame when the game's Game Loop executes.
@@ -73,7 +73,7 @@ Below this you can find all of the current ModEventHooks in the API
 public IModEventHook<T> GameLoop.OnUpdate { get; set; }
 ```
 ```cs
-// Every Stat<T> object, like Player.Health, has this.
+// Every Stat<T> object, like Player.Health, Player.Units, etc, has this.
 // Called whenever the value of a stat changes.
 public IModEventHook<T> Stat<T>.OnValueChanged { get; set; }
 ```
